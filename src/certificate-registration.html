@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="shortcut icon" href="./images/OBINGWA_LOGO-removebg-preview.png" type="images/x-icon">
+  <title>Certificate of Origin Registration - OBINGWA LGA</title>
+  <link href="./output.css" rel="stylesheet">
+  <style>
+    .step-indicator {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .step {
+      flex: 1;
+      text-align: center;
+      padding: 1rem;
+      position: relative;
+    }
+    .step::before {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #e5e7eb;
+      z-index: -1;
+    }
+    .step:first-child::before {
+      left: 50%;
+    }
+    .step:last-child::before {
+      right: 50%;
+    }
+    .step-number {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: #e5e7eb;
+      color: #6b7280;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .step.active .step-number {
+      background: rgb(0, 100, 0);
+      color: white;
+    }
+    .step.completed .step-number {
+      background: gold;
+      color: rgb(0, 100, 0);
+    }
+    .form-section {
+      display: none;
+    }
+    .form-section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="font-serif">
+
+  <!-- Header -->
+  <header class="sticky top-0 bg-[rgb(0,100,0)] flex justify-center items-center h-24 px-4 shadow-gray-700 shadow-sm z-50">
+    <div class="flex items-center gap-5">
+      <img src="./images/OBINGWA_LOGO-removebg-preview.png" width="17%" alt="Obingwa Logo">
+      <div class="flex flex-col">
+        <h2 class="text-white text-[25px] font-bold">Obingwa</h2>
+        <p class="text-[bisque] text-[13px]">Local Government</p>
+      </div>
+    </div>
+    <nav class="ml-8 flex gap-6 text-white">
+      <a href="index.html" class="hover:underline">Home</a>
+      <div class="relative group">
+        <a href="#" class="hover:underline items-center">About Us</a> <span class="ml-0.5 text-sm">▽</span>
+        <div class="absolute left-0 mt-1 w-28 bg-white shadow-lg rounded hidden group-hover:block">
+          <a href="#" class="block px-3 py-2 text-black hover:bg-lime-500">Our History</a>
+          <a href="#" class="block px-3 py-2 text-black hover:bg-lime-500">Departments</a>
+          <a href="#" class="block px-3 py-2 text-black hover:bg-lime-500">Wards</a>
+        </div>
+      </div>
+      <div class="relative group">
+        <a href="#" class="hover:underline items-center gap-1">Government</a><span class="text-sm">▽</span>
+        <div class="absolute left-0 mt-1 w-32 bg-white shadow-lg rounded hidden group-hover:block">
+          <a href="#" class="block px-3 py-2 text-black hover:bg-lime-500">Executive Council</a>
+          <a href="#" class="block px-3 py-2 text-black hover:bg-lime-500">Legislative Council</a>
+          <a href="#" class="block px-3 py-2 text-black hover:bg-lime-500">Traditional Rulers</a>
+        </div>
+      </div>
+      <a href="index.html#about" class="hover:underline">Services</a>
+      <a href="index.html#update" class="hover:underline">News & Updates</a>
+      <a href="index.html#contact-section" class="hover:underline">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <section class="relative h-64 bg-gradient-to-r from-green-900 to-green-700 flex items-center justify-center">
+    <div class="text-center text-white">
+      <h1 class="text-4xl md:text-5xl font-bold">Certificate of Origin</h1>
+      <p class="mt-2 text-lg text-[bisque]">Registration & Payment Portal</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="py-16 px-6 md:px-20 bg-[#fff8e7]">
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
+      
+      <!-- Step Indicator -->
+      <div class="step-indicator">
+        <div class="step active" id="step-1-indicator">
+          <div class="step-number">1</div>
+          <div class="text-sm font-semibold">Personal Info</div>
+        </div>
+        <div class="step" id="step-2-indicator">
+          <div class="step-number">2</div>
+          <div class="text-sm font-semibold">Documents</div>
+        </div>
+        <div class="step" id="step-3-indicator">
+          <div class="step-number">3</div>
+          <div class="text-sm font-semibold">Payment</div>
+        </div>
+        <div class="step" id="step-4-indicator">
+          <div class="step-number">4</div>
+          <div class="text-sm font-semibold">Confirmation</div>
+        </div>
+      </div>
+
+      <form id="registration-form">
+        
+        <!-- Step 1: Personal Information -->
+        <div class="form-section active" id="step-1">
+          <h2 class="text-2xl font-bold text-green-900 mb-6">Personal Information</h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2">First Name *</label>
+              <input type="text" required class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900" placeholder="Enter first name">
+            </div>
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2">Last Name *</label>
+              <input type="text" required class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900" placeholder="Enter last name">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2">Middle Name</label>
+              <input type="text" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900" placeholder="Enter middle name">
+            </div>
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2">Date of Birth *</label>
+              <input type="date" required class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2">Gender *</label>
+              <select required class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900">
+                <option value="">Select gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2">Phone Number *</label>
+              <input type="tel" required class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900" placeholder="080XXXXXXXX">
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-gray-700 font-semibold mb-2">Email Address *</label>
+            <input type="email" required class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900" placeholder="your@email.com">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-gray-700 font-semibold mb-2">Residential Address *</label>
+            <textarea required rows="3" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900 resize-none" placeholder="Enter your full address"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2">State of Origin *</label>
+              <input type="text" required class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900" placeholder="Abia State">
+            </div>
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2">LGA of Origin *</label>
+              <input type="text" required class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900" placeholder="Obingwa">
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="nextStep(2)" class="bg-green-900 text-white px-6 py-3 rounded hover:bg-green-800 font-semibold">
+              Next Step →
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Document Upload -->
+        <div class="form-section" id="step-2">
+          <h2 class="text-2xl font-bold text-green-900 mb-6">Required Documents</h2>
+          
+          <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+            <p class="text-sm text-gray-700">
+              <strong>Note:</strong> All documents must be clear and legible. Accepted formats: JPG, PNG, PDF (Max 5MB each)
+            </p>
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-gray-700 font-semibold mb-2">Passport Photograph *</label>
+            <input type="file" required accept="image/*,.pdf" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900">
+            <p class="text-sm text-gray-500 mt-1">Recent passport-sized photograph</p>
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-gray-700 font-semibold mb-2">Valid ID Card *</label>
+            <select required class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900 mb-2">
+              <option value="">Select ID type</option>
+              <option value="nin">National ID (NIN)</option>
+              <option value="voters">Voter's Card</option>
+              <option value="drivers">Driver's License</option>
+              <option value="passport">International Passport</option>
+            </select>
+            <input type="file" required accept="image/*,.pdf" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900">
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-gray-700 font-semibold mb-2">Birth Certificate or Age Declaration *</label>
+            <input type="file" required accept="image/*,.pdf" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900">
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-gray-700 font-semibold mb-2">Letter of Local Government Identification *</label>
+            <input type="file" required accept="image/*,.pdf" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900">
+            <p class="text-sm text-gray-500 mt-1">From your community/village head</p>
+          </div>
+
+          <div class="flex justify-between">
+            <button type="button" onclick="prevStep(1)" class="bg-gray-300 text-gray-700 px-6 py-3 rounded hover:bg-gray-400 font-semibold">
+              ← Previous
+            </button>
+            <button type="button" onclick="nextStep(3)" class="bg-green-900 text-white px-6 py-3 rounded hover:bg-green-800 font-semibold">
+              Next Step →
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Payment -->
+        <div class="form-section" id="step-3">
+          <h2 class="text-2xl font-bold text-green-900 mb-6">Payment Information</h2>
+          
+          <div class="bg-green-50 border-l-4 border-green-600 p-4 mb-6">
+            <h3 class="font-bold text-green-900 mb-2">Fee Breakdown</h3>
+            <div class="space-y-1 text-sm">
+              <div class="flex justify-between">
+                <span>Certificate Processing Fee:</span>
+                <span class="font-semibold">₦5,000.00</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Administrative Charge:</span>
+                <span class="font-semibold">₦2,000.00</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Service Charge:</span>
+                <span class="font-semibold">₦500.00</span>
+              </div>
+              <hr class="my-2">
+              <div class="flex justify-between text-lg font-bold text-green-900">
+                <span>Total Amount:</span>
+                <span>₦7,500.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-gray-700 font-semibold mb-2">Payment Method *</label>
+            <select required id="payment-method" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900">
+              <option value="">Select payment method</option>
+              <option value="card">Debit/Credit Card</option>
+              <option value="bank-transfer">Bank Transfer</option>
+              <option value="ussd">USSD</option>
+            </select>
+          </div>
+
+          <!-- Card Payment Section -->
+          <div id="card-payment" class="hidden">
+            <div class="mb-4">
+              <label class="block text-gray-700 font-semibold mb-2">Card Number *</label>
+              <input type="text" placeholder="1234 5678 9012 3456" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900">
+            </div>
+            <div class="grid grid-cols-2 gap-4 mb-4">
+              <div>
+                <label class="block text-gray-700 font-semibold mb-2">Expiry Date *</label>
+                <input type="text" placeholder="MM/YY" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900">
+              </div>
+              <div>
+                <label class="block text-gray-700 font-semibold mb-2">CVV *</label>
+                <input type="text" placeholder="123" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900">
+              </div>
+            </div>
+          </div>
+
+          <!-- Bank Transfer Section -->
+          <div id="bank-transfer" class="hidden">
+            <div class="bg-gray-50 p-4 rounded mb-4">
+              <h4 class="font-bold mb-2">Bank Details</h4>
+              <p class="text-sm mb-1"><strong>Bank Name:</strong> First Bank of Nigeria</p>
+              <p class="text-sm mb-1"><strong>Account Name:</strong> Obingwa LGA Revenue Account</p>
+              <p class="text-sm mb-1"><strong>Account Number:</strong> 1234567890</p>
+              <p class="text-sm text-red-600 mt-3">Please use your phone number as payment reference</p>
+            </div>
+            <div class="mb-4">
+              <label class="block text-gray-700 font-semibold mb-2">Upload Payment Receipt *</label>
+              <input type="file" accept="image/*,.pdf" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-green-900">
+            </div>
+          </div>
+
+          <!-- USSD Section -->
+          <div id="ussd-payment" class="hidden">
+            <div class="bg-gray-50 p-4 rounded mb-4">
+              <h4 class="font-bold mb-2">USSD Payment Codes</h4>
+              <p class="text-sm mb-1"><strong>GTBank:</strong> *737*50*Amount*Account#</p>
+              <p class="text-sm mb-1"><strong>Access Bank:</strong> *901*Amount*Account#</p>
+              <p class="text-sm mb-1"><strong>UBA:</strong> *919*50*Amount*Account#</p>
+              <p class="text-sm mb-1"><strong>Zenith Bank:</strong> *966*Amount*Account#</p>
+              <p class="text-sm text-gray-600 mt-3">Account Number: 1234567890</p>
+            </div>
+          </div>
+
+          <div class="flex justify-between mt-6">
+            <button type="button" onclick="prevStep(2)" class="bg-gray-300 text-gray-700 px-6 py-3 rounded hover:bg-gray-400 font-semibold">
+              ← Previous
+            </button>
+            <button type="button" onclick="nextStep(4)" class="bg-green-900 text-white px-6 py-3 rounded hover:bg-green-800 font-semibold">
+              Proceed to Pay
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 4: Confirmation -->
+        <div class="form-section" id="step-4">
+          <div class="text-center">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="bi bi-check-circle text-green-600 text-5xl"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-green-900 mb-4">Registration Successful!</h2>
+            <p class="text-gray-700 mb-6">Your application has been submitted successfully.</p>
+            
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 text-left max-w-md mx-auto">
+              <h3 class="font-bold text-green-900 mb-3">Application Details</h3>
+              <p class="text-sm mb-2"><strong>Reference Number:</strong> <span class="text-green-900">OBG/CERT/2025/001234</span></p>
+              <p class="text-sm mb-2"><strong>Date Submitted:</strong> January 20, 2026</p>
+              <p class="text-sm mb-2"><strong>Processing Time:</strong> 5-7 Working Days</p>
+              <p class="text-sm mb-2"><strong>Status:</strong> <span class="text-yellow-600 font-semibold">Pending Verification</span></p>
+            </div>
+
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 text-left">
+              <h4 class="font-bold mb-2">Next Steps:</h4>
+              <ol class="text-sm space-y-1 list-decimal list-inside">
+                <li>You will receive a confirmation email shortly</li>
+                <li>Your documents will be verified within 2-3 working days</li>
+                <li>Once approved, you'll be notified to collect your certificate</li>
+                <li>Bring a valid ID and your reference number for collection</li>
+              </ol>
+            </div>
+
+            <div class="flex gap-4 justify-center">
+              <button type="button" onclick="window.print()" class="bg-gray-300 text-gray-700 px-6 py-3 rounded hover:bg-gray-400 font-semibold">
+                <i class="bi bi-printer"></i> Print Receipt
+              </button>
+              <a href="index.html" class="bg-green-900 text-white px-6 py-3 rounded hover:bg-green-800 font-semibold inline-block">
+                Return to Home
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-green-900 text-white py-12 px-6 md:px-20">
+    <div class="flex flex-wrap justify-between gap-10">
+      <div class="flex flex-col gap-4 flex-1 min-w-[220px]">
+        <div class="flex items-center gap-3">
+          <img src="./images/OBINGWA_LOGO-removebg-preview.png" alt="Obingwa logo" class="w-12 h-12">
+          <h2 class="text-xl font-bold">Obingwa LGA</h2>
+        </div>
+        <p>Obingwa is a Local Government Area (LGA) in Abia State, Nigeria. It is located in the southeastern part of the country and is known for its rich cultural heritage, vibrant markets, and agricultural activities.</p>
+      </div>
+
+      <div class="flex flex-col gap-2 flex-1 min-w-[150px]">
+        <h4 class="font-bold text-lg">Quick Links</h4>
+        <nav class="flex flex-col gap-1">
+          <a href="index.html" class="hover:underline">Home</a>
+          <a href="#" class="hover:underline">About Us</a>
+          <a href="index.html#about" class="hover:underline">E-Services</a>
+          <a href="index.html#update" class="hover:underline">News & Updates</a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-1 flex-1 min-w-[150px]">
+        <h4 class="font-bold text-lg">Contact Info</h4>
+        <ul class="flex flex-col gap-1">
+          <li>📞 09123-456-789</li>
+          <li>✉ info@obingwalga.gov.ng</li>
+          <li>📍 Obingwa, Abia State, Nigeria</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-8 border-gray-300"/>
+
+    <div class="flex flex-col md:flex-row justify-between items-center text-sm">
+      <p>© 2025 Obingwa Local Government Area. All rights reserved.</p>
+      <div class="flex gap-4 flex-wrap mt-2 md:mt-0">
+        <a href="#" class="hover:underline">Privacy Policy</a>
+        <a href="#" class="hover:underline">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentStep = 1;
+
+    function nextStep(step) {
+      // Hide current step
+      document.getElementById(`step-${currentStep}`).classList.remove('active');
+      document.getElementById(`step-${currentStep}-indicator`).classList.remove('active');
+      document.getElementById(`step-${currentStep}-indicator`).classList.add('completed');
+      
+      // Show next step
+      currentStep = step;
+      document.getElementById(`step-${currentStep}`).classList.add('active');
+      document.getElementById(`step-${currentStep}-indicator`).classList.add('active');
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevStep(step) {
+      // Hide current step
+      document.getElementById(`step-${currentStep}`).classList.remove('active');
+      document.getElementById(`step-${currentStep}-indicator`).classList.remove('active');
+      
+      // Show previous step
+      currentStep = step;
+      document.getElementById(`step-${currentStep}`).classList.add('active');
+      document.getElementById(`step-${currentStep}-indicator`).classList.add('active');
+      document.getElementById(`step-${currentStep}-indicator`).classList.remove('completed');
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Payment method toggle
+    document.getElementById('payment-method')?.addEventListener('change', function() {
+      document.getElementById('card-payment').classList.add('hidden');
+      document.getElementById('bank-transfer').classList.add('hidden');
+      document.getElementById('ussd-payment').classList.add('hidden');
+      
+      if (this.value === 'card') {
+        document.getElementById('card-payment').classList.remove('hidden');
+      } else if (this.value === 'bank-transfer') {
+        document.getElementById('bank-transfer').classList.remove('hidden');
+      } else if (this.value === 'ussd') {
+        document.getElementById('ussd-payment').classList.remove('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>
